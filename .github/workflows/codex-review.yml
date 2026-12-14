@@ -14,7 +14,7 @@ concurrency:
 jobs:
   preflight:
     if: ${{ github.event.label.name == 'codex-review' }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-24.04' }}
     permissions:
       contents: read
       pull-requests: read
@@ -99,7 +99,7 @@ jobs:
   codex:
     needs: preflight
     if: ${{ needs.preflight.outputs.should_run == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-24.04' }}
     timeout-minutes: 30
     permissions:
       contents: read
@@ -215,7 +215,7 @@ jobs:
   post-review:
     needs: [preflight, codex]
     if: ${{ always() && github.event.label.name == 'codex-review' }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-24.04' }}
     permissions:
       actions: read
       contents: read
@@ -255,7 +255,7 @@ jobs:
   cleanup:
     needs: [preflight, codex, post-review]
     if: ${{ always() && github.event.label.name == 'codex-review' }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-24.04' }}
     permissions:
       issues: write
       pull-requests: write

@@ -30,7 +30,7 @@ concurrency:
 
 jobs:
   UI-Test-Specific:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-24.04' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7

@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   AiChecklist:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-24.04' }}
     strategy:
       fail-fast: false
     steps:
